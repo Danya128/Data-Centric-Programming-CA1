@@ -172,3 +172,5 @@ I also enjoyed bringing pandas, Matplotlib, SQLite and Gradio together in one ap
 Getting everything to work was not always straightforward. I had to fix problems with the arguments passed to tools, their return value and how charts was displayed. These problems helped me understand the code better, especially the difference between the models selecting a tool and how does Python actually executing it
 
 I was particularly happy when I could request a chart through the chat and see it appear in the interface. It made the project feel more useful in practice
+
+[Watch the project demonstration Here](https://www.youtube.com/watch?v=AKV5GA3-BEg)
