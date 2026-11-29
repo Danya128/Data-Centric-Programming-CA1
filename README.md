@@ -135,23 +135,23 @@ The interface image:
 
 ## Findings
 
-Evening trips were busier than morning trips, averaging **40.69 passengers** and **8.29** in the morning.
+Evening trips were busier than morning trips, averaging 40.69 passengers and 8.29 in the morning
 
 Morning trips with more passengers tended to have longer delays
 
 Rainy trips had higher passenger counts on average than sunny trips.
 
-**Wednesdays** has the highest average passenger count: **27**
+Wednesdays has the highest average passenger count: 27
 
-Among trips with fewer than 10 passengers bus came **on time**.
+Among trips with fewer than 10 passengers bus came on time.
 
-Overall, approximately **42% of the recorded trips were not delayed**
+Overall, approximately 42% of the recorded trips were not delayed
 
 ## List of files in the project
 
 | File | Description |
 | --- | --- |
-| agent.py | The language model, handles tool calling and runs the Gradio chat interface |
+| agent.py | The large language model, handle tools calling and runs the Gradio chat interface |
 | tools.py | Contains the data selection, calculation and visualisation tools |
 | cleaning.py | Cleans the CSV data |
 | load_data.py | Loads the data into the SQLite database from scv |
@@ -159,18 +159,18 @@ Overall, approximately **42% of the recorded trips were not delayed**
 | bus_data.db | Stores the bus-trip data in SQLite |
 | README.md | the project description |
 | images/ | Stores images used in the project documentation |
-| .env | Stores the API key |
-| .gitignore | Specifies files and folders excluded from Git tracking |
+| .env | Secretly stores the API key |
+| .gitignore | Specifies files and folders excluded from Git tracking and makes them invisible |
 | LICENSE | Contains the project licence |
 
 ## What I am most proud of in the assignment and What I learned
 
 I am most proud of connecting the language model to my own data analysis and visualisation tools.
 
-I also enjoyed bringing pandas, Matplotlib, SQLite and Gradio together in one application. For example, the data was loaded from SQLite, processed using pandas and then used to create chart with Matplotlib. Gradio allowed me display the results through a chat interface
+I also enjoy bringing pandas, Matplotlib, SQLite and Gradio together in one application. For example the data was loaded from SQLite, processed using pandas and then used to create chart with Matplotlib. Gradio allowed me display the results through a chat interface
 
-Getting everything to work was not always straightforward. I had to fix problems with the arguments passed to tools, their return value and how charts was displayed. These problems helped me understand the code better, especially the difference between the models selecting a tool and how does Python actually executing it
+Getting everything to work was not always straightforward. I had to fixed problems with the argument passed to tools, their return value and how charts was displayed. These problems helped me understand the code better, especially the differences between the models selecting a tool and how does Python actually executing it
 
-I was particularly happy when I could request a chart through the chat and see it appear in the interface. It made the project feel more useful in practice
+I was particularly happy when I could request a chart through the chat and see how it appears in the interface. It makes my project feel more useful in real analysis tasks
 
 [Watch the project demonstration Here](https://www.youtube.com/watch?v=AKV5GA3-BEg)
