@@ -4,9 +4,9 @@
 
 ### Data-Centric-Programming-CA1
 
-My dataset records buses (No37) punctuality. I take observations on 2 bus stops(Diswellstown Road, Prussia Street). The dataset represents whether the bus arrives on time, and if not, how many minutes it is late. The dataset also includes extra observation elements(like date, Day_of_week, Location, Weather, and No_people). Each row represents one bus trip.
+My dataset records buses (No37) punctuality. I take observations on 2 bus stops(Diswellstown Road, Prussia Street). The dataset represents whether the bus arrives on time and if not, how many minutes it is late. The dataset also includes extra observation elements(like date, Day_of_week, Location, Weather, and No_people). Each row represents one bus trip.
 
-The data was collected every time I took the bus, so the delay minutes refers to my real observations, instead relying on google maps info:
+The data was collected every time I took the bus so the delay minutes refers to my real observations instead relying on google maps info:
 
 <img src="images/bus.jpg" alt="bus" width="400">
 
@@ -33,7 +33,7 @@ It also has a chat interface that you can use to interact with the agent and see
 1. Run agent.py and open the local URL displayed in the terminal
 2. Enter a question about the data or ask to visualise it in the chat, such as “What is the average number of passengers?” or “Show a pie chart of weather conditions”
 3. Press **Enter** to submit your request
-4. Read the calculated results in the chat or view the generated graph in the chart panel
+4. Read the calculated results in the chat or view the generated graphs in the chart panel
 
 You can continue asking questions using the same chat(the agent memories the chat history)
 
@@ -51,7 +51,7 @@ conn.close()
 
 ### 2. Connect the tools to the model
 
-The tools are connected to the language model using bind_tools():
+The tools are connected to the large language model using bind_tools() funtion:
 
 ```python
 llm_with_tools = llm.bind_tools(tools, reasoning_effort="none")
@@ -59,7 +59,7 @@ llm_with_tools = llm.bind_tools(tools, reasoning_effort="none")
 
 ### 3. Process the user request
 
-The system instructions, previous conversation and new message are sent and saved to the model:
+The system instructions, previous conversation and new messages are sent and saved to the model:
 
 ```python
 messages = (
@@ -72,7 +72,7 @@ response = llm_with_tools.invoke(messages)
 
 ### 4. Execute the selected tool
 
-The model selects a suitable tool and supplies its arguments, such as the column names and runs it:
+The model selects suitable tools and supplies its arguments inside them, such as the column names and runs it:
 
 ```python
 for call in response.tool_calls:
@@ -80,7 +80,7 @@ for call in response.tool_calls:
     result = selected_tool.invoke(call["args"])
 ```
 
-Calculation tools use pandas to calculate statistics. Visualisation tools use Matplotlib to create figures
+Calculation tools use pandas to calculate statistics meanwhile visualisation tools use Matplotlib to create figures
 
 The example of the tool:
 
@@ -165,11 +165,11 @@ Overall, approximately 42% of the recorded trips were not delayed
 
 ## What I am most proud of in the assignment and What I learned
 
-I am most proud of connecting the language model to my own data analysis and visualisation tools.
+I am most proud of implying my language model knowledge into my own data analysis and visualisation tools.
 
-I also enjoy bringing pandas, Matplotlib, SQLite and Gradio together in one application. For example the data was loaded from SQLite, processed using pandas and then used to create chart with Matplotlib. Gradio allowed me display the results through a chat interface
+I also enjoy bringing pandas, Matplotlib, SQLite and Gradio together in one application. For example the data was loaded from SQLite, processed using pandas and then used to create chart with Matplotlib. Gradio allowed me to display the results through a chat interface
 
-Getting everything to work was not always straightforward. I had to fixed problems with the argument passed to tools, their return value and how charts was displayed. These problems helped me understand the code better, especially the differences between the models selecting a tool and how does Python actually executing it
+Getting everything to work was not always straightforward. I had to fix problems with the argument passed to tools, their return value and how charts was displayed. These problems helped me understand the code better, especially the differences between the models selecting tools and how does Python actually executing them
 
 I was particularly happy when I could request a chart through the chat and see how it appears in the interface. It makes my project feel more useful in real analysis tasks
 
